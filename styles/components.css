@@ -1,0 +1,453 @@
+/* WayHelper — components.css */
+
+/* ── Step Card ── */
+.step-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-base);
+}
+
+.step-card:focus-within {
+  border-color: var(--color-border-accent);
+}
+
+.step-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  background: var(--color-accent);
+  color: #0f0f0f;
+  font-size: var(--font-size-xs);
+  font-weight: 800;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0;
+}
+
+.step-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* ── Text Inputs & Textarea ── */
+.field-input,
+.field-textarea {
+  width: 100%;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  font-size: var(--font-size-input);
+  padding: 12px var(--space-md);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  min-height: 44px;
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.7;
+}
+
+.field-input:focus,
+.field-textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.field-input:disabled,
+.field-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: calc(4 * 1.65 * 14px + 24px);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Password input type styling */
+input[type="password"].field-input {
+  letter-spacing: 0.1em;
+}
+input[type="password"].field-input::placeholder {
+  letter-spacing: 0;
+}
+
+/* Character counter */
+.char-counter {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* Field group */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* ── Upload Zone ── */
+.upload-zone {
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-input);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  min-height: 110px;
+  text-align: center;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-dim);
+}
+
+.upload-zone input[type="file"] {
+  display: none;
+}
+
+.upload-icon {
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.upload-zone:hover .upload-icon,
+.upload-zone.dragover .upload-icon {
+  color: var(--color-accent);
+}
+
+.upload-label {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.upload-sublabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ── Thumbnail wrapper ── */
+.thumb-wrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius-input);
+  overflow: hidden;
+  display: none;
+}
+
+.thumb-wrapper.visible {
+  display: block;
+}
+
+.thumb-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-filename {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Remove button */
+.btn-remove {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: rgba(15,15,15,0.85);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  line-height: 1;
+  padding: 0;
+  z-index: 2;
+}
+
+.btn-remove:hover {
+  background: var(--color-danger);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  font-weight: 700;
+  border-radius: var(--radius-input);
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  transition: opacity var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+  font-size: var(--font-size-base);
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Accent filled */
+.btn-accent {
+  background: var(--color-accent);
+  color: #0f0f0f;
+  width: 100%;
+  height: 48px;
+  font-size: var(--font-size-input);
+}
+
+.btn-accent:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-accent:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Outlined */
+.btn-outlined {
+  background: transparent;
+  border: 1.5px solid var(--color-border);
+  color: var(--color-text-primary);
+  width: 100%;
+}
+
+.btn-outlined:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Small / secondary */
+.btn-sm {
+  min-height: 36px;
+  font-size: var(--font-size-sm);
+  padding: 0 var(--space-md);
+  font-weight: 600;
+}
+
+/* Copy button */
+.btn-copy {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  width: 100%;
+  margin-top: var(--space-sm);
+}
+
+.btn-copy:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Settings gear button */
+.btn-settings-gear {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.btn-settings-gear:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Close modal button */
+.btn-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-modal-close:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-secondary);
+}
+
+/* ── Field label (modal) ── */
+.field-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+.field-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+  line-height: 1.4;
+}
+
+.field-hint a {
+  color: var(--color-accent);
+}
+
+/* ── Error display ── */
+#error-display {
+  display: none;
+  background: var(--color-danger-dim);
+  border: 1px solid rgba(232,71,71,0.3);
+  border-radius: var(--radius-input);
+  padding: var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  line-height: 1.4;
+}
+
+#error-display.visible {
+  display: block;
+}
+
+/* ── Spinner ── */
+
+.btn-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-bg);
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    animation: rotation 1s linear infinite;
+    margin-right: 8px;
+}
+@keyframes rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(15,15,15,0.25);
+  border-top-color: #0f0f0f;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Toast ── */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.toast {
+  position: fixed;
+  bottom: var(--space-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-accent);
+  color: #0f0f0f;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-input);
+  z-index: 9999;
+  white-space: nowrap;
+  animation: toast-in 0.2s ease forwards;
+  pointer-events: none;
+}
+
+.toast.hiding {
+  animation: toast-out 0.3s ease forwards;
+}
+
+/* ── Coordinate display ── */
+#coord-display {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  letter-spacing: 0.02em;
+}
+
+#coord-display.has-coords {
+  color: var(--color-accent);
+  border-color: var(--color-border-accent);
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-xs) 0;
+}
+
+/* (duplicate #error-display removed — canonical rule is above) */
